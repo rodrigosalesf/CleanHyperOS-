@@ -10,6 +10,10 @@
 # Nao exige root. Usa os mesmos comandos ADB (pm enable / pm install-existing /
 # settings put) que a ferramenta usa.
 # =============================================================================
+param(
+    [string]$User = "0"
+)
+
 $ErrorActionPreference = "Continue"
 $Dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
@@ -42,9 +46,22 @@ if ("$state" -notmatch "device") {
     exit 1
 }
 
+# Usuario alvo: le do target_user.txt (salvo pelo run_clean_hyperos.py)
+# ou usa o padrao 0 (usuario principal). Aceita sobrescricao via parametro -User.
+$RESTORE_USER = "0"
+if ($PSBoundParameters.ContainsKey('User')) {
+    $RESTORE_USER = $User
+} elseif (Test-Path (Join-Path $Dir "target_user.txt")) {
+    $FILE_USER = (Get-Content (Join-Path $Dir "target_user.txt") | Select-Object -First 1).Trim()
+    if (-not [string]::IsNullOrWhiteSpace($FILE_USER)) {
+        $RESTORE_USER = $FILE_USER
+    }
+}
+
 Write-Host "======================================================================"
 Write-Host "   CLEANHYPEROS - RESTAURACAO"
 Write-Host "   Backup: $Dir"
+Write-Host "   Usuario alvo: $RESTORE_USER"
 Write-Host "======================================================================"
 
 $nowDisabled = Invoke-Adb @("shell", "pm", "list", "packages", "-d")
@@ -60,12 +77,12 @@ foreach ($line in $wasSystem) {
     if ($wasDisabled -contains $line) { continue }
 
     if ($nowDisabled -contains $line) {
-        $out = Invoke-Adb @("shell", "pm", "enable", $pkg)
+        $out = Invoke-Adb @("shell", "pm", "enable", "--user", $RESTORE_USER, $pkg)
         if ("$out" -match "enabled|Success") { Write-Host "  [REATIVADO]   $pkg"; $enabled++ }
         else { Write-Host "  [FALHA]       $pkg -> $out"; $failed++ }
     }
     elseif (-not ($nowInstalled -contains $line)) {
-        $out = Invoke-Adb @("shell", "pm", "install-existing", $pkg)
+        $out = Invoke-Adb @("shell", "pm", "install-existing", "--user", $RESTORE_USER, $pkg)
         if ("$out" -match "Success") { Write-Host "  [REINSTALADO] $pkg"; $restored++ }
         else { Write-Host "  [FALHA]       $pkg -> $out"; $failed++ }
     }

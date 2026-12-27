@@ -51,9 +51,20 @@ if ! "$ADB" get-state >/dev/null 2>&1; then
   exit 1
 fi
 
+# Usuario alvo: le do target_user.txt (salvo pelo run_clean_hyperos.py)
+# ou usa o padrao 0 (usuario principal). Aceita sobrescricao via $1.
+RESTORE_USER="${1:-0}"
+if [ -f "$BACKUP_DIR/target_user.txt" ]; then
+  FILE_USER="$(tr -d '[:space:]' < "$BACKUP_DIR/target_user.txt")"
+  if [ -n "$FILE_USER" ]; then
+    RESTORE_USER="$FILE_USER"
+  fi
+fi
+
 echo "======================================================================"
 echo "   CLEANHYPEROS - RESTAURACAO"
 echo "   Backup: $BACKUP_DIR"
+echo "   Usuario alvo: $RESTORE_USER"
 echo "======================================================================"
 
 now_disabled="$("$ADB" shell pm list packages -d | tr -d '\r')"
@@ -73,13 +84,13 @@ while IFS= read -r line; do
   grep -qx "package:$pkg" "$DIS_LIST" && continue
 
   if printf '%s\n' "$now_disabled" | grep -qx "package:$pkg"; then
-    out="$("$ADB" shell pm enable "$pkg" 2>&1 | tr -d '\r')"
+    out="$("$ADB" shell pm enable --user "$RESTORE_USER" "$pkg" 2>&1 | tr -d '\r')"
     case "$out" in
       *enabled*|*Success*) echo "  [REATIVADO]   $pkg"; enabled=$((enabled+1)) ;;
       *) echo "  [FALHA]       $pkg -> $out"; failed=$((failed+1)) ;;
     esac
   elif ! printf '%s\n' "$now_installed" | grep -qx "package:$pkg"; then
-    out="$("$ADB" shell pm install-existing "$pkg" 2>&1 | tr -d '\r')"
+    out="$("$ADB" shell pm install-existing --user "$RESTORE_USER" "$pkg" 2>&1 | tr -d '\r')"
     case "$out" in
       *Success*) echo "  [REINSTALADO] $pkg"; restored=$((restored+1)) ;;
       *) echo "  [FALHA]       $pkg -> $out"; failed=$((failed+1)) ;;

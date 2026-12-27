@@ -63,6 +63,38 @@ def main():
     os_ver, _, _ = run_shell("getprop ro.mi.os.version.incremental || getprop ro.build.version.incremental")
     print(f"✓ Dispositivo conectado: {model} ({pname}) - HyperOS/MIUI: {os_ver}\n")
 
+    # ---------------------------------------------------------
+    # SELECAO DE USUARIO (0 = principal, 10 = Segundo Espaco, etc.)
+    # ---------------------------------------------------------
+    users_out, _, _ = run_shell("pm list users")
+    available_users = []
+    for uline in users_out.splitlines():
+        if "UserInfo{" in uline:
+            # Formato: UserInfo{0:Rodrigo:13} ou UserInfo{10:Segundo Espaco:13}
+            parts = uline.split("{")[1].split("}")[0].split(":")
+            if len(parts) >= 1:
+                available_users.append(parts[0])
+
+    USER_ID = "0"
+    if "--user" in sys.argv:
+        idx = sys.argv.index("--user")
+        USER_ID = sys.argv[idx + 1]
+    elif "-u" in sys.argv:
+        idx = sys.argv.index("-u")
+        USER_ID = sys.argv[idx + 1]
+
+    if USER_ID not in available_users:
+        print("\nUsuarios disponiveis no dispositivo:")
+        for u in available_users:
+            print(f"  - Usuario {u}")
+        print()
+        USER_ID = input(f"Qual usuario deseja otimizar? [{','.join(available_users)}]: ").strip() or "0"
+        if USER_ID not in available_users:
+            print(f"\n❌ ERRO: Usuario {USER_ID} nao existe no dispositivo. Usando usuario principal (0).")
+            USER_ID = "0"
+
+    print(f"✓ Otimizando para o usuario {USER_ID}\n")
+
     # Mode selection
     print("Escolha o modo de execução:")
     print(" [1] ⚡ Modo Rápido (Sem Intervenção)")
@@ -191,6 +223,10 @@ def main():
     props, _, _ = run_shell("getprop")
     with open(os.path.join(backup_dir, "device_properties.txt"), "w", encoding="utf-8") as f:
         f.write(props)
+
+    # Salva o usuario alvo para o restore reverter no mesmo usuario
+    with open(os.path.join(backup_dir, "target_user.txt"), "w", encoding="utf-8") as f:
+        f.write(USER_ID)
 
     # Copy the rollback scripts (restore.sh / restore.ps1 / restore.bat) so that
     # the backup folder is fully self-contained and reversible.
@@ -323,13 +359,13 @@ def main():
     deactivated = 0
     for pkg, label in targets:
         if pkg in installed_set:
-            dis_out, dis_err, _ = run_shell(f"pm disable-user --user 0 {pkg}")
+            dis_out, dis_err, _ = run_shell(f"pm disable-user --user {USER_ID} {pkg}")
             comb_dis = (dis_out + " " + dis_err).strip()
             if "disabled" in comb_dis:
                 print(f"  ✓ [DESATIVADO] {label} ({pkg})")
                 deactivated += 1
             else:
-                un_out, un_err, _ = run_shell(f"pm uninstall -k --user 0 {pkg}")
+                un_out, un_err, _ = run_shell(f"pm uninstall -k --user {USER_ID} {pkg}")
                 comb_un = (un_out + " " + un_err).strip()
                 if "Success" in comb_un:
                     print(f"  ✓ [REMOVIDO] {label} ({pkg})")

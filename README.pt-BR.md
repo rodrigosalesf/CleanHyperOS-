@@ -139,6 +139,14 @@ python run_clean_hyperos.py
 python run_clean_hyperos.py --auto
 ```
 
+*Para escolher qual usuário otimizar (útil para o **Segundo Espaço**, usuário `10`):*
+```bash
+python run_clean_hyperos.py --user 10
+# ou forma curta:
+python run_clean_hyperos.py -u 10
+```
+Se não informar, o script pergunta interativamente qual usuário usar (o padrão é `0`, o usuário principal). O usuário alvo é salvo no `backup_hyperos/target_user.txt` para que a restauração desfaça as alterações no mesmo usuário.
+
 ---
 
 ## 🔄 Como Reverter (Rollback / Restauração)
@@ -175,8 +183,8 @@ O `run_clean_hyperos.py` **não** contém downloads, payloads, ofuscção ou con
 | Tipo | Comandos usados |
 |---|---|
 | Backup (leitura) | `adb shell pm list packages -s/-d`, `adb shell getprop` |
-| Desativar app | `adb shell pm disable-user --user 0 <pkg>` |
-| Remover app | `adb shell pm uninstall -k --user 0 <pkg>` (reversível com `pm install-existing`) |
+| Desativar app | `adb shell pm disable-user --user <ID> <pkg>` (ID padrão: `0`; Segundo Espaço: `10`) |
+| Remover app | `adb shell pm uninstall -k --user <ID> <pkg>` (reversível com `pm install-existing --user <ID>`) |
 | Ajustes | `adb shell settings put/delete`, `adb shell cmd device_config` |
 | Isolamento | `adb shell cmd appops set`, `adb shell am set-standby-bucket` |
 | Restauração | `adb shell pm enable`, `adb shell pm install-existing` |
