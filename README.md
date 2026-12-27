@@ -32,9 +32,9 @@ Not a programmer? No problem — **CleanHyperOS** was built so you can just doub
 5. Plug the phone into the computer with a USB cable. When a message appears on the phone, tick **"Always allow from this computer"** and confirm.
 
 ### ⚡ 3. Run the Optimization
-* Open the extracted folder and **double-click `run.bat`**.
+* Open the extracted folder and **double-click `run.bat`** (Windows) or **`run.command`** (macOS).
 * **That's it!** The launcher takes care of everything:
-  - If your PC is missing Python or ADB, it installs them automatically via **winget** (Microsoft's official package manager).
+  - If your computer is missing Python or ADB, it installs them automatically via **winget** (Windows) or **Homebrew** (macOS, when available).
   - You then choose **Quick Mode [1]** (does everything in seconds) or **Guided Mode [2]** (asks what you want to keep).
   - A safety backup is created before anything changes. If you ever want to undo it, just run the generated restore script!
 
@@ -121,6 +121,13 @@ run.bat
 ```
 *(It checks the environment, installs any missing dependencies and opens the mode selection screen.)*
 
+### On macOS (1 Click):
+Just **double-click** this file:
+```bash
+run.command
+```
+*(It checks for Python 3 and ADB, installs any missing dependencies via Homebrew if available, and opens the mode selection screen. If macOS Gatekeeper blocks it, right-click → **Open** → **Open**.)*
+
 ### Via Terminal (Windows / Linux / macOS):
 Open the terminal in the project folder and run:
 ```bash
@@ -192,7 +199,7 @@ To undo the changes:
 
 macOS may say *"cannot be opened because it is from an unidentified developer"* (Gatekeeper). Fix: right-click the file → **Open** → **Open**. Or in the terminal:
 ```bash
-xattr -d com.apple.quarantine run_clean_hyperos.py
+xattr -d com.apple.quarantine run.command run_clean_hyperos.py
 ```
 On Linux, just `chmod +x`.
 
@@ -221,6 +228,7 @@ If you'd like to help "clear" the project's name, you can report it at:
 CleanHyperOS/
 ├── run_clean_hyperos.py   # Main script with interactive UI and automation
 ├── run.bat                # 1-click launcher for Windows (only checks Python/ADB)
+├── run.command            # 1-click launcher for macOS (only checks Python 3/ADB)
 ├── restore/               # Versioned rollback scripts
 │   ├── restore.sh         #   Restore for macOS / Linux
 │   ├── restore.ps1        #   Restore for Windows (PowerShell)

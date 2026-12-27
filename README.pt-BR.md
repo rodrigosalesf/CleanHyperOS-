@@ -32,9 +32,9 @@ Não entende de programação? Não se preocupe! O **CleanHyperOS** foi feito pa
 5. Conecte o cabo USB do celular no computador. Quando aparecer uma mensagem na tela do aparelho, marque a caixinha **"Sempre permitir a partir deste computador"** e confirme.
 
 ### ⚡ 3. Rodar a Otimização
-* Entre na pasta que você extraiu e dê **duplo clique no arquivo `run.bat`**.
+* Entre na pasta que você extraiu e dê **duplo clique no arquivo `run.bat`** (Windows) ou **`run.command`** (macOS).
 * **Pronto!** O inicializador cuida de tudo:
-  - Se seu PC não tiver o Python ou o ADB, ele instala automaticamente via **winget** (ferramenta oficial da Microsoft).
+  - Se seu computador não tiver o Python ou o ADB, ele instala automaticamente via **winget** (Windows) ou **Homebrew** (macOS, quando disponível).
   - Na tela, você escolhe se quer o **Modo Rápido [1]** (faz tudo sozinho em segundos) ou o **Modo Guiado [2]** (pergunta o que você quer manter).
   - Um backup de segurança é criado antes de qualquer ação. Se um dia quiser reverter, basta rodar o restaurador gerado!
 
@@ -121,6 +121,13 @@ run.bat
 ```
 *(Ele verifica o ambiente, instala as dependências necessárias se faltarem e abre a tela de escolha de modo).*
 
+### No macOS (1 Clique):
+Basta dar **duplo clique** no arquivo:
+```bash
+run.command
+```
+*(Ele verifica Python 3 e ADB, instala dependências ausentes via Homebrew se disponível e abre a tela de escolha de modo. Se o Gatekeeper do macOS bloquear, clique com botão direito → **Abrir** → **Abrir**.)*
+
 ### Via Terminal (Windows / Linux / macOS):
 Abra o terminal na pasta do projeto e execute:
 ```bash
@@ -192,7 +199,7 @@ O `run.bat` **só** verifica se Python/ADB existem e, se faltarem, instala via *
 
 O macOS pode dizer *"não pode ser aberto porque não é de um desenvolvedor identificado"* (Gatekeeper). Solução: clique com botão direito no arquivo → **Abrir** → **Abrir**. Ou no terminal:
 ```bash
-xattr -d com.apple.quarantine run_clean_hyperos.py
+xattr -d com.apple.quarantine run.command run_clean_hyperos.py
 ```
 No Linux, basta `chmod +x`.
 
@@ -222,6 +229,7 @@ Se quiser ajudar a "limpar" o nome do projeto, você pode reportar em:
 CleanHyperOS/
 ├── run_clean_hyperos.py   # Script principal com interface interativa e automação
 ├── run.bat                # Launcher de 1 clique para Windows (só verifica Python/ADB)
+├── run.command            # Launcher de 1 clique para macOS (só verifica Python 3/ADB)
 ├── restore/               # Scripts de reversão versionados no repositório
 │   ├── restore.sh         #   Restauração para macOS / Linux
 │   ├── restore.ps1        #   Restauração para Windows (PowerShell)

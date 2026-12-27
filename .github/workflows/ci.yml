@@ -47,15 +47,15 @@ jobs:
       # -----------------------------------------------------------------
       - name: 🐚 Shell — sintaxe
         run: |
-          bash -n restore/restore.sh
-          chmod +x restore/restore.sh
+          bash -n restore/restore.sh run.command
+          chmod +x restore/restore.sh run.command
           echo "OK — bash -n"
 
       - name: 🐚 ShellCheck (nível máximo)
         run: |
           command -v shellcheck >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck)
           shellcheck --version
-          shellcheck restore/restore.sh
+          shellcheck restore/restore.sh run.command
 
       # -----------------------------------------------------------------
       # 3. Windows — impede regressão do gatilho de antivírus
@@ -79,7 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           missing=0
-          for f in run_clean_hyperos.py run.bat README.md README.pt-BR.md script.md LICENSE \
+          for f in run_clean_hyperos.py run.bat run.command README.md README.pt-BR.md script.md LICENSE \
                    restore/restore.sh restore/restore.ps1 restore/restore.bat ; do
             if [ ! -f "$f" ] ; then
               echo "::error::Arquivo obrigatório ausente: $f"
