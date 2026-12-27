@@ -4,6 +4,8 @@
 
 > **Otimizador, Debloater e Proteção de Privacidade em 1 Clique para celulares Xiaomi, Redmi e POCO (HyperOS & MIUI).**
 > Deixe seu celular mais rápido, sem anúncios do sistema, livre de aplicativos inúteis de fábrica (bloatware) e com muito mais bateria — sem precisar de root!
+>
+> ✅ **Compatível com MIUI 13/14, HyperOS 1.0, 2.0, 3.0 e 4.0 (Android 17)**
 
 [![Download ZIP](https://img.shields.io/badge/Download-Baixar%20Vers%C3%A3o%20Pronta%20(ZIP)-success?style=for-the-badge&logo=windows)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/archive/refs/heads/main.zip)
 [![Releases](https://img.shields.io/github/v/release/rodrigosalesf/CleanHyperOSDebloater?style=for-the-badge&logo=github&label=release)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/releases)
@@ -81,6 +83,12 @@ Antes de rodar a ferramenta em qualquer aparelho, fique atento:
 4. 📱 **ROMs Importadas da China (China ROM):**
    Aparelhos com ROM chinesa pura usam o app de SMS da Xiaomi. Em aparelhos com ROM Global ou Europeia (vendidos no Brasil e internacionalmente), o padrão já é o Google Mensagens (100% seguro).
 
+5. 🔴 **HyperOS 4 / Android 17:**
+   Esta versão possui suporte inicial ao HyperOS 4. Alguns comandos de debloat podem ser rejeitados pela ROM com o erro *"only root can delete system app for a particular user"*. Isso é uma restrição do próprio Android 17, não do script. Recomendamos usar o **Modo Dry Run** (`--dry-run`) para simular antes de aplicar, e o **Modo Guiado** para revisar cada pacote.
+
+6. ⚠️ **Nenhum script garante "risco zero" de bootloop:**
+   Operar sem root reduz o risco, mas não o elimina. Sempre revise o backup e o script de restauração antes de prosseguir.
+
 ---
 
 ## 🛠️ Pré-requisitos & Instalação Automática
@@ -145,23 +153,36 @@ python run_clean_hyperos.py --user 10
 # ou forma curta:
 python run_clean_hyperos.py -u 10
 ```
-Se não informar, o script pergunta interativamente qual usuário usar (o padrão é `0`, o usuário principal). O usuário alvo é salvo no `backup_hyperos/target_user.txt` para que a restauração desfaça as alterações no mesmo usuário.
+Se não informar, o script pergunta interativamente qual usuário usar (o padrão é `0`, o usuário principal). O usuário alvo é salvo no `backup_hyperos/<dispositivo>/target_user.txt` para que a restauração desfaça as alterações no mesmo usuário.
+
+*Para simular sem aplicar nenhuma alteração (Modo Dry Run):*
+```bash
+python run_clean_hyperos.py --dry-run
+```
+Útil para revisar o que seria modificado antes de executar de verdade, especialmente no **HyperOS 4**.
+
+*Combinando parâmetros:*
+```bash
+python run_clean_hyperos.py --auto --user 10 --dry-run
+```
 
 ---
 
 ## 🔄 Como Reverter (Rollback / Restauração)
 
-Sempre que a ferramenta é executada, ela cria automaticamente a pasta `backup_hyperos/` com:
+Sempre que a ferramenta é executada, ela cria automaticamente uma pasta dentro de `backup_hyperos/` vinculada ao seu aparelho (ex: `backup_hyperos/Garnet_Global_4.0_17/`) com:
 * `all_system_packages.txt` — lista de pacotes de sistema antes da otimização.
 * `currently_disabled_packages.txt` — o que **já estava desativado** antes (nunca é reativado por engano).
 * `device_properties.txt` — todas as propriedades do aparelho.
+* `target_user.txt` — usuário alvo da otimização (0 = principal, 10 = Segundo Espaço, etc.).
+* `transactional_backup.json` — **backup transacional** com os valores originais de DNS, animações, telemetria, appops, standby bucket e outras configurações modificadas. Permite um **rollback exato**, restaurando cada valor ao estado original.
 * `restore.sh` / `restore.ps1` / `restore.bat` — cópias dos restauradores, que vêm do diretório [`restore/`](restore/) do repositório.
 
-O restaurador **só desfaz o que a ferramenta mexeu**: reativa e reinstala pacotes, e devolve DNS, animações, telemetria, appops e notificações aos valores originais.
+O restaurador **só desfaz o que a ferramenta mexeu**: reativa e reinstala pacotes no mesmo usuário alvo, e devolve DNS, animações, telemetria, appops e notificações aos **valores originais capturados antes da execução**.
 
 Para desfazer as alterações:
-* **No Windows:** dê duplo clique em `backup_hyperos\restore.bat`.
-* **No Linux / macOS:** `chmod +x backup_hyperos/restore.sh && ./backup_hyperos/restore.sh`
+* **No Windows:** dê duplo clique em `backup_hyperos\<dispositivo>\restore.bat` (ou passe o usuário: `restore.bat 10`).
+* **No Linux / macOS:** `chmod +x backup_hyperos/<dispositivo>/restore.sh && ./backup_hyperos/<dispositivo>/restore.sh` (ou `./restore.sh 10`).
 * Depois, **reinicie o celular**.
 
 > Os scripts também ficam no repositório em [`restore/`](restore/), então você pode inspecioná-los **antes** de rodar qualquer coisa.
@@ -183,11 +204,13 @@ O `run_clean_hyperos.py` **não** contém downloads, payloads, ofuscção ou con
 | Tipo | Comandos usados |
 |---|---|
 | Backup (leitura) | `adb shell pm list packages -s/-d`, `adb shell getprop` |
+| Detecção de versão | `getprop ro.mi.os.version.incremental`, `getprop ro.build.version.release` |
 | Desativar app | `adb shell pm disable-user --user <ID> <pkg>` (ID padrão: `0`; Segundo Espaço: `10`) |
 | Remover app | `adb shell pm uninstall -k --user <ID> <pkg>` (reversível com `pm install-existing --user <ID>`) |
 | Ajustes | `adb shell settings put/delete`, `adb shell cmd device_config` |
 | Isolamento | `adb shell cmd appops set`, `adb shell am set-standby-bucket` |
-| Restauração | `adb shell pm enable`, `adb shell pm install-existing` |
+| Restauração | `adb shell pm enable --user <ID>`, `adb shell pm install-existing --user <ID>` |
+| Simulação | Parâmetro `--dry-run` (nenhuma alteração aplicada) |
 
 O `run.bat` **só** verifica se Python/ADB existem e, se faltarem, instala via **winget** (ferramenta oficial da Microsoft) mostrando o código do pacote na tela — ele **não** baixa nem executa instaladores silenciosamente.
 
@@ -222,10 +245,13 @@ Se quiser ajudar a "limpar" o nome do projeto, você pode reportar em:
 
 ## 🔐 Segurança
 
-* **Zero root, zero risco de bootloop:** o script opera estritamente no espaço do usuário — `pm disable-user`, `pm uninstall -k --user 0` e `settings put`. Nenhuma partição, bootloader ou imagem do sistema é tocada. Você não precisa (nem deve) de root.
-* **Zero requisições de rede:** auditoria com captura de conexões a cada 50 ms durante uma execução completa — o `python3` abriu **0 sockets**. Os imports são apenas `subprocess`, `os`, `shutil` e `sys`: nenhum módulo de rede. Um job de CI valida isso a cada push.
-* **100% auditável:** ~400 linhas de Python sem download, sem ofuscação e sem payload. O `run.bat` apenas verifica se Python/ADB existem e, se faltarem, instala via `winget` exibindo o código do pacote na tela.
-* **100% reversível:** [`restore/`](restore/) versionado no repositório + backup gerado a cada execução em `backup_hyperos/`.
+* **Zero root:** o script opera estritamente no espaço do usuário Android — `pm disable-user`, `pm uninstall -k --user <ID>` e `settings put`. Nenhuma partição, bootloader ou imagem do sistema é tocada. Você não precisa (nem deve) de root.
+* **⚠️ Nenhum script garante "risco zero" de bootloop:** operar sem root reduz o risco, mas não o elimina. Sempre revise o backup e o script de restauração antes de prosseguir.
+* **Suporte a HyperOS 4 / Android 17:** detecção automática da versão. Alguns comandos de debloat podem ser rejeitados pelo Android 17 com o erro *"only root can delete system app for a particular user"*. Use o Modo Dry Run (`--dry-run`) para simular antes de aplicar.
+* **Zero requisições de rede:** auditoria com captura de conexões a cada 50 ms durante uma execução completa — o `python3` abriu **0 sockets**. Os imports são apenas `subprocess`, `os`, `shutil`, `sys`, `json`, `re` e `datetime`: nenhum módulo de rede. Um job de CI valida isso a cada push.
+* **100% auditável:** código Python sem download, sem ofuscação e sem payload. O `run.bat` apenas verifica se Python/ADB existem e, se faltarem, instala via `winget` exibindo o código do pacote na tela.
+* **100% reversível com backup transacional:** [`restore/`](restore/) versionado no repositório + `transactional_backup.json` gravado a cada execução, vinculado ao dispositivo, contendo os valores originais de todas as configurações modificadas.
+* **Backup vinculado ao dispositivo:** cada execução cria uma subpasta em `backup_hyperos/` identificada pelo modelo + versão do HyperOS + Android, evitando restauração incorreta após troca de aparelho ou atualização de ROM.
 * **Componentes essenciais preservados:** Security Center, PowerKeeper, Câmera, Play Store e o app de Mensagens da ROM Global nunca entram na lista de alvos.
 * Avisa o antivírus? É quase certo que seja [falso positivo](#-o-antivírus--smartscreen-acusou-de-vírus--é-falso-positivo) — a seção explica por quê e como resolver.
 
@@ -253,10 +279,13 @@ CleanHyperOS/
 
 Backup gerado a cada execução (não versionado):
 backup_hyperos/
-├── all_system_packages.txt          # Pacotes de sistema antes da otimização
-├── currently_disabled_packages.txt  # O que já estava desativado antes
-├── device_properties.txt            # Propriedades do aparelho
-└── restore.sh / restore.ps1 / restore.bat  # Cópias dos restauradores
+└── <Modelo>_<Regiao>_<HyperOS>_<Android>/   # Ex: Garnet_Global_4.0_17/
+    ├── all_system_packages.txt          # Pacotes de sistema antes da otimização
+    ├── currently_disabled_packages.txt  # O que já estava desativado antes
+    ├── device_properties.txt            # Propriedades do aparelho
+    ├── target_user.txt                  # Usuário alvo (0, 10, etc.)
+    ├── transactional_backup.json        # Valores originais de todas as configurações modificadas
+    └── restore.sh / restore.ps1 / restore.bat  # Cópias dos restauradores
 ```
 
 ---
