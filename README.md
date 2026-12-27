@@ -1,94 +1,96 @@
 # 🚀 CleanHyperOS
 
-> **Otimizador, Debloater e Proteção de Privacidade em 1 Clique para celulares Xiaomi, Redmi e POCO (HyperOS & MIUI).**
-> Deixe seu celular mais rápido, sem anúncios do sistema, livre de aplicativos inúteis de fábrica (bloatware) e com muito mais bateria — sem precisar de root!
+> 🌐 **Language:** **English** · [Português (BR)](README.pt-BR.md)
 
-[![Download ZIP](https://img.shields.io/badge/Download-Baixar%20Vers%C3%A3o%20Pronta%20(ZIP)-success?style=for-the-badge&logo=windows)](https://github.com/rodrigosalesf/CleanHyperOS-/archive/refs/heads/main.zip)
-[![Releases](https://img.shields.io/badge/Releases-Vers%C3%A3o%201.0.0-blue?style=for-the-badge&logo=github)](https://github.com/rodrigosalesf/CleanHyperOS-/releases)
+> **One-click optimizer, debloater and privacy suite for Xiaomi, Redmi and POCO phones (HyperOS & MIUI).**
+> Make your phone faster, free of system ads, rid of useless factory apps (bloatware) and with much longer battery life — **no root required!**
+
+[![Download ZIP](https://img.shields.io/badge/Download-Get%20the%20Ready%20Made%20Version%20(ZIP)-success?style=for-the-badge&logo=windows)](https://github.com/rodrigosalesf/CleanHyperOS-/archive/refs/heads/main.zip)
+[![Releases](https://img.shields.io/github/v/release/rodrigosalesf/CleanHyperOS-?style=for-the-badge&logo=github&label=release)](https://github.com/rodrigosalesf/CleanHyperOS-/releases)
 
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20HyperOS%20%7C%20MIUI-orange.svg)](https://www.mi.com)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![ADB Safe](https://img.shields.io/badge/Root-N%C3%A3o%20Necess%C3%A1rio-success.svg)](#-seguran%C3%A7a)
+[![ADB Safe](https://img.shields.io/badge/Root-Not%20Required-success.svg)](#-security)
 [![CI](https://github.com/rodrigosalesf/CleanHyperOS-/actions/workflows/ci.yml/badge.svg)](https://github.com/rodrigosalesf/CleanHyperOS-/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/Python-Auto--Instalado-brightgreen.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-Auto--Installed-brightgreen.svg)](https://www.python.org/)
 
 ---
 
-## 🎯 Guia Rápido para o Usuário Comum (3 Passos)
+## 🎯 Quick Start for Regular Users (3 Steps)
 
-Não entende de programação? Não se preocupe! O **CleanHyperOS** foi feito para você só dar dois cliques e esperar a mágica acontecer:
+Not a programmer? No problem — **CleanHyperOS** was built so you can just double-click and watch the magic happen:
 
-### 📥 1. Baixar o Projeto
-* Clique no botão verde acima ou [**Clique Aqui para Baixar o ZIP**](https://github.com/rodrigosalesf/CleanHyperOS-/archive/refs/heads/main.zip).
-* Extraia a pasta baixada em qualquer lugar do seu computador (por exemplo, na Área de Trabalho ou Downloads).
+### 📥 1. Download the Project
+* Click the green button above or [**Click Here to Download the ZIP**](https://github.com/rodrigosalesf/CleanHyperOS-/archive/refs/heads/main.zip).
+* Extract the folder anywhere on your computer (for example, Desktop or Downloads).
 
-### 🔌 2. Conectar o Celular no PC
-1. No seu Xiaomi, abra **Configurações** > **Sobre o telefone**.
-2. Toque 7 vezes seguidas em **Versão do HyperOS** (ou Versão da MIUI) até aparecer: *"Você agora é um desenvolvedor!"*.
-3. Volte para a tela inicial das Configurações, vá em **Configurações adicionais** > **Opções do desenvolvedor**.
-4. Ative a opção **Depuração USB**.
-5. Conecte o cabo USB do celular no computador. Quando aparecer uma mensagem na tela do aparelho, marque a caixinha **"Sempre permitir a partir deste computador"** e confirme.
+### 🔌 2. Connect the Phone to the PC
+1. On your Xiaomi, open **Settings** > **About phone**.
+2. Tap **HyperOS version** (or MIUI version) 7 times in a row until you see: *"You are now a developer!"*.
+3. Go back to the main Settings screen, then **Additional settings** > **Developer options**.
+4. Turn on **USB debugging**.
+5. Plug the phone into the computer with a USB cable. When a message appears on the phone, tick **"Always allow from this computer"** and confirm.
 
-### ⚡ 3. Rodar a Otimização
-* Entre na pasta que você extraiu e dê **duplo clique no arquivo `run.bat`**.
-* **Pronto!** O inicializador cuida de tudo:
-  - Se seu PC não tiver o Python ou o ADB, ele instala automaticamente via **winget** (ferramenta oficial da Microsoft).
-  - Na tela, você escolhe se quer o **Modo Rápido [1]** (faz tudo sozinho em segundos) ou o **Modo Guiado [2]** (pergunta o que você quer manter).
-  - Um backup de segurança é criado antes de qualquer ação. Se um dia quiser reverter, basta rodar o restaurador gerado!
-
----
-
-## 📖 O que é o CleanHyperOS?
-
-O **CleanHyperOS** é uma ferramenta completa e automatizada via **ADB (Android Debug Bridge)** desenvolvida para transformar a experiência em dispositivos Xiaomi:
-- Elimina anúncios do sistema, rastreadores e serviços ocultos de telemetria.
-- Remove mais de 80 aplicativos redundantes e bloatwares (Xiaomi e Google).
-- Isola o consumo em segundo plano de redes sociais (TikTok, X, Instagram, Facebook) e apps de corrida (Uber, 99, inDriver).
-- Configura bloqueio de anúncios a nível de rede (AdGuard Private DNS).
-- Aumenta a autonomia de bateria, reduz uso de memória RAM e preserva a vida útil da memória flash interna.
-- **100% Reversível:** Gera scripts automáticos de restauração antes de qualquer alteração.
+### ⚡ 3. Run the Optimization
+* Open the extracted folder and **double-click `run.bat`**.
+* **That's it!** The launcher takes care of everything:
+  - If your PC is missing Python or ADB, it installs them automatically via **winget** (Microsoft's official package manager).
+  - You then choose **Quick Mode [1]** (does everything in seconds) or **Guided Mode [2]** (asks what you want to keep).
+  - A safety backup is created before anything changes. If you ever want to undo it, just run the generated restore script!
 
 ---
 
-## ✨ Recursos Principais
+## 📖 What is CleanHyperOS?
 
-* 🛡️ **Zero Root & Zero Risco de Bootloop:** Opera estritamente no espaço de usuário do Android (`pm disable-user` e `pm uninstall -k --user 0`). Componentes vitais do sistema (Security Center, PowerKeeper, Câmera nativa de alta resolução, Play Store) são rigidamente blindados.
-* ⚡ **Dois Modos de Execução:**
-  1. **Modo Rápido (Sem Intervenção):** Aplica o perfil completo recomendado em uma única passagem.
-  2. **Modo Guiado (Com Intervenção):** Interface interativa que pergunta categoria por categoria o que você deseja manter (Temas, Relógio, Android Auto, etc.).
-* 🔒 **Supressão Total de Telemetria:**
-  * **Xiaomi:** Desativa serviços silenciosos de ativação de chip por SMS (`simactivate`), `misightservice`, `audiomonitor`, telemetria de operadora e diagnósticos.
-  * **Google:** Desativa o Privacy Sandbox do Android (Topics API, AdServices, Cobalt logging), upload silencioso de APKs pelo Play Protect e o Bem-Estar Digital.
-  * **Meta & Redes Sociais:** Desativa os serviços de instalação silenciosa do Facebook e isola processos de fundo do TikTok, X/Twitter, Instagram, Threads e Spotify.
-* 🚗 **GPS Inteligente para Apps de Corrida:** Uber, 99 e inDriver têm sua localização travada para funcionar **apenas enquanto o aplicativo está em primeiro plano** (permitindo pedir corridas normalmente, mas cortando qualquer rastreamento quando fechados).
-* 🌐 **Bloqueio de Anúncios Nativo:** Ativa o DNS Privado com DNS-over-TLS (`dns.adguard-dns.com`), bloqueando anúncios em navegadores e apps sem precisar de aplicativos VPN adicionais.
-* 💨 **Fluidez e Longevidade:** Reduz as escalas de animação para `0.5x` e diminui o buffer do Logcat para `64K`, poupando ciclos de escrita na memória Flash (UFS).
+**CleanHyperOS** is a complete, automated **ADB (Android Debug Bridge)** tool built to transform the experience on Xiaomi devices:
+- Eliminates system ads, trackers and hidden telemetry services.
+- Removes more than 80 redundant apps and bloatware (Xiaomi and Google).
+- Isolates background activity of social networks (TikTok, X, Instagram, Facebook) and ride-hailing apps (Uber, 99, inDriver).
+- Sets up network-level ad blocking (AdGuard Private DNS).
+- Increases battery life, reduces RAM usage and preserves the lifespan of the internal flash storage.
+- **100% Reversible:** generates automatic restore scripts before any change.
 
 ---
 
-## ⚠️ Ressalvas Importantes Antes de Usar
+## ✨ Key Features
 
-Antes de rodar a ferramenta em qualquer aparelho, fique atento:
+* 🛡️ **Zero Root & Zero Bootloop Risk:** operates strictly in Android's user space (`pm disable-user` and `pm uninstall -k --user 0`). Vital system components (Security Center, PowerKeeper, native high-resolution Camera, Play Store) are strictly protected.
+* ⚡ **Two Execution Modes:**
+  1. **Quick Mode (hands-off):** applies the full recommended profile in a single pass.
+  2. **Guided Mode (interactive):** asks category by category what you want to keep (Themes, Clock, Android Auto, etc.).
+* 🔒 **Complete Telemetry Suppression:**
+  * **Xiaomi:** disables silent SMS SIM-activation services (`simactivate`), `misightservice`, `audiomonitor`, carrier telemetry and diagnostics.
+  * **Google:** disables Android's Privacy Sandbox (Topics API, AdServices, Cobalt logging), Play Protect's silent APK uploads and Digital Wellbeing.
+  * **Meta & Social Networks:** disables Facebook's silent install services and isolates background processes of TikTok, X/Twitter, Instagram, Threads and Spotify.
+* 🚗 **Smart GPS for Ride-Hailing Apps:** Uber, 99 and inDriver have their location locked to work **only while the app is in the foreground** (you can still order rides normally, but tracking is cut off once you close them).
+* 🌐 **Native Ad Blocking:** enables Private DNS with DNS-over-TLS (`dns.adguard-dns.com`), blocking ads in browsers and apps without any extra VPN apps.
+* 💨 **Smoothness & Longevity:** reduces animation scales to `0.5x` and shrinks the Logcat buffer to `64K`, saving write cycles on the flash storage (UFS).
 
-1. ⏰ **Relógio & Despertador:**
-   O script remove o relógio da Xiaomi por padrão. Certifique-se de ter o **Google Relógio** (ou outro app de despertador) instalado no aparelho.
+---
+
+## ⚠️ Important Caveats Before Using
+
+Before running the tool on any device, keep these in mind:
+
+1. ⏰ **Clock & Alarm:**
+   The script removes the Xiaomi clock by default. Make sure you have **Google Clock** (or another alarm app) installed on the device.
 2. 🚗 **Android Auto:**
-   Se você conecta o celular na central multimídia do seu carro, escolha o **Modo Guiado** e opte por **MANTER** o Android Auto.
-3. 🎨 **App de Temas Xiaomi:**
-   Se você gosta de baixar papéis de parede, fontes e temas personalizados pela loja da Xiaomi, opte por manter o aplicativo de Temas.
-4. 📱 **ROMs Importadas da China (China ROM):**
-   Aparelhos com ROM chinesa pura usam o app de SMS da Xiaomi. Em aparelhos com ROM Global ou Europeia (vendidos no Brasil e internacionalmente), o padrão já é o Google Mensagens (100% seguro).
+   If you connect your phone to your car's head unit, choose **Guided Mode** and opt to **KEEP** Android Auto.
+3. 🎨 **Xiaomi Themes App:**
+   If you like downloading wallpapers, fonts and custom themes from the Xiaomi store, keep the Themes app.
+4. 📱 **Imported China ROMs:**
+   Devices running a pure Chinese ROM use Xiaomi's own SMS app. On Global/EEA ROMs (sold in Brazil and internationally), the default is already Google Messages (100% safe).
 
 ---
 
-## 🛠️ Pré-requisitos & Instalação Automática
+## 🛠️ Prerequisites & Automatic Installation
 
 > [!TIP]
-> **Zero Dificuldade no Windows:** Você não precisa se preocupar em instalar nada manualmente. O inicializador `run.bat` detecta automaticamente se o **Python** ou o **ADB** estão faltando e os instala pelo **winget** (ferramenta oficial da Microsoft), exibindo o código do pacote na tela. Ele **não** baixa nem executa instaladores silenciosamente — veja [falsos positivos de antivírus](#-o-antivírus--smartscreen-acusou-de-vírus--é-falso-positivo).
+> **Zero hassle on Windows:** you don't need to install anything manually. The `run.bat` launcher automatically detects whether **Python** or **ADB** are missing and installs them via **winget** (Microsoft's official package manager), showing the package ID on screen. It does **not** download or silently execute installers — see [antivirus false positives](#-antivirus--smartscreen-flagged-it-as-a-virus--is-it-a-false-positive).
 
-### Requisitos Gerais:
-1. **Computador:** Windows 10/11, Linux ou macOS.
-   - *Windows (Manual via terminal, se desejar):*
+### General Requirements:
+1. **Computer:** Windows 10/11, Linux or macOS.
+   - *Windows (manual via terminal, if you prefer):*
      ```powershell
      winget install Python.Python.3.12
      winget install Google.PlatformTools --version 37.0.1
@@ -101,155 +103,155 @@ Antes de rodar a ferramenta em qualquer aparelho, fique atento:
      ```bash
      brew install python3 android-platform-tools
      ```
-2. **Cabo USB** para conectar o smartphone ao PC.
-3. **Depuração USB ativada no celular:**
-   * Vá em **Configurações** > **Sobre o telefone** e toque repetidamente em **Versão do HyperOS / MIUI** até virar um desenvolvedor.
-   * Volte, vá em **Configurações Adicionais** > **Opções do desenvolvedor**.
-   * Ative a opção **Depuração USB** (e se disponível, *Depuração USB (Configurações de Segurança)*).
-   * Conecte o cabo ao PC e, na tela do celular, marque **"Sempre permitir a partir deste computador"** e confirme.
+2. **USB cable** to connect the phone to the PC.
+3. **USB debugging enabled on the phone:**
+   * Go to **Settings** > **About phone** and tap repeatedly on **HyperOS / MIUI version** until you become a developer.
+   * Go back, then **Additional settings** > **Developer options**.
+   * Turn on **USB debugging** (and, if available, *USB debugging (Security settings)*).
+   * Connect the cable to the PC and, on the phone screen, tick **"Always allow from this computer"** and confirm.
 
 ---
 
-## 🚀 Como Executar
+## 🚀 How to Run
 
-### No Windows (1 Clique - 100% Automático):
-Basta dar **duplo clique** no arquivo:
+### On Windows (1 Click - 100% Automatic):
+Just **double-click** this file:
 ```cmd
 run.bat
 ```
-*(Ele verifica o ambiente, instala as dependências necessárias se faltarem e abre a tela de escolha de modo).*
+*(It checks the environment, installs any missing dependencies and opens the mode selection screen.)*
 
 ### Via Terminal (Windows / Linux / macOS):
-Abra o terminal na pasta do projeto e execute:
+Open the terminal in the project folder and run:
 ```bash
 python run_clean_hyperos.py
 ```
 
-*Para rodar direto no modo rápido sem perguntas via linha de comando:*
+*To jump straight into quick mode with no questions asked:*
 ```bash
 python run_clean_hyperos.py --auto
 ```
 
 ---
 
-## 🔄 Como Reverter (Rollback / Restauração)
+## 🔄 How to Roll Back (Restore)
 
-Sempre que a ferramenta é executada, ela cria automaticamente a pasta `backup_hyperos/` com:
-* `all_system_packages.txt` — lista de pacotes de sistema antes da otimização.
-* `currently_disabled_packages.txt` — o que **já estava desativado** antes (nunca é reativado por engano).
-* `device_properties.txt` — todas as propriedades do aparelho.
-* `restore.sh` / `restore.ps1` / `restore.bat` — cópias dos restauradores, que vêm do diretório [`restore/`](restore/) do repositório.
+Every time the tool runs, it automatically creates the `backup_hyperos/` folder containing:
+* `all_system_packages.txt` — the list of system packages before the optimization.
+* `currently_disabled_packages.txt` — what was **already disabled** beforehand (never re-enabled by mistake).
+* `device_properties.txt` — all device properties.
+* `restore.sh` / `restore.ps1` / `restore.bat` — copies of the restore scripts, which live in the [`restore/`](restore/) directory of the repository.
 
-O restaurador **só desfaz o que a ferramenta mexeu**: reativa e reinstala pacotes, e devolve DNS, animações, telemetria, appops e notificações aos valores originais.
+The restore script **only undoes what the tool changed**: it re-enables and reinstalls packages, and returns DNS, animations, telemetry, appops and notifications to their original values.
 
-Para desfazer as alterações:
-* **No Windows:** dê duplo clique em `backup_hyperos\restore.bat`.
-* **No Linux / macOS:** `chmod +x backup_hyperos/restore.sh && ./backup_hyperos/restore.sh`
-* Depois, **reinicie o celular**.
+To undo the changes:
+* **On Windows:** double-click `backup_hyperos\restore.bat`.
+* **On Linux / macOS:** `chmod +x backup_hyperos/restore.sh && ./backup_hyperos/restore.sh`
+* Then **restart your phone**.
 
-> Os scripts também ficam no repositório em [`restore/`](restore/), então você pode inspecioná-los **antes** de rodar qualquer coisa.
+> The scripts are also kept in the repository under [`restore/`](restore/), so you can inspect them **before** running anything.
 
 ---
 
-## 🛡️ O antivírus / SmartScreen acusou de vírus — é falso positivo?
+## 🛡️ Antivirus / SmartScreen flagged it as a virus — is it a false positive?
 
-**Não é vírus.** Esses alertas aparecem por motivos previsíveis em ferramentas de ADB de terceiros:
+**It is not a virus.** These warnings appear for predictable reasons in third-party ADB tools:
 
-1. **Script não assinado digitalmente.** Nenhum projeto open source gratuito tem certificado de assinatura code-signing (custa centenas de dólares/ano). Windows Defender, SmartScreen, Chrome Safe Browsing e o próprio GitHub classificam *qualquer* arquivo `.bat`/`.zip` baixado da internet como "não confiável".
-2. **Nome heurístico genérico.** Termos como "Clean", "Optimizer", "HyperOS" ou "Auto" em scripts que mexem em `pm uninstall` fazem o motor heurístico classificar como *Trojan:Script/Wacatac* ou *PUA:Win32* — a mesma categoria dada a qualquer debloater (ADB Clean, Universal Android Debloater, etc.).
-3. **Arquivos `.bat`/`.sh` por natureza.** Qualquer lote que chama `adb`, `pm` ou `settings put` dispara heurística, independentemente do conteúdo.
+1. **The script is not digitally signed.** No free open-source project has a code-signing certificate (they cost hundreds of dollars per year). Windows Defender, SmartScreen, Chrome Safe Browsing and even GitHub classify *any* `.bat`/`.zip` downloaded from the internet as "untrusted".
+2. **Generic heuristic names.** Words like "Clean", "Optimizer", "HyperOS" or "Auto" in scripts that call `pm uninstall` make the heuristic engine label them *Trojan:Script/Wacatac* or *PUA:Win32* — the same category given to any debloater (ADB Clean, Universal Android Debloater, etc.).
+3. **`.bat`/`.sh` files by nature.** Any batch file calling `adb`, `pm` or `settings put` triggers heuristics, regardless of content.
 
-### O que o script faz de verdade (transparência)
+### What the script actually does (transparency)
 
-O `run_clean_hyperos.py` **não** contém downloads, payloads, ofuscção ou conexões de rede. Ele só executa, via `adb`, comandos documentados do Android:
+`run_clean_hyperos.py` contains **no** downloads, payloads, obfuscation or network connections. It only runs documented Android commands through `adb`:
 
-| Tipo | Comandos usados |
+| Type | Commands used |
 |---|---|
-| Backup (leitura) | `adb shell pm list packages -s/-d`, `adb shell getprop` |
-| Desativar app | `adb shell pm disable-user --user 0 <pkg>` |
-| Remover app | `adb shell pm uninstall -k --user 0 <pkg>` (reversível com `pm install-existing`) |
-| Ajustes | `adb shell settings put/delete`, `adb shell cmd device_config` |
-| Isolamento | `adb shell cmd appops set`, `adb shell am set-standby-bucket` |
-| Restauração | `adb shell pm enable`, `adb shell pm install-existing` |
+| Backup (read-only) | `adb shell pm list packages -s/-d`, `adb shell getprop` |
+| Disable an app | `adb shell pm disable-user --user 0 <pkg>` |
+| Remove an app | `adb shell pm uninstall -k --user 0 <pkg>` (reversible with `pm install-existing`) |
+| Settings | `adb shell settings put/delete`, `adb shell cmd device_config` |
+| Isolation | `adb shell cmd appops set`, `adb shell am set-standby-bucket` |
+| Restore | `adb shell pm enable`, `adb shell pm install-existing` |
 
-O `run.bat` **só** verifica se Python/ADB existem e, se faltarem, instala via **winget** (ferramenta oficial da Microsoft) mostrando o código do pacote na tela — ele **não** baixa nem executa instaladores silenciosamente.
+`run.bat` **only** checks whether Python/ADB exist and, if missing, installs them via **winget** (Microsoft's official package manager) showing the package ID on screen — it does **not** download or silently execute installers.
 
-### Como rodar mesmo assim (Windows)
+### How to run it anyway (Windows)
 
-**SmartScreen** (tela azul "Windows protegeu o computador"):
-1. Clique em **Mais informações**.
-2. Clique em **Executar assim mesmo**.
+**SmartScreen** (the blue "Windows protected your PC" screen):
+1. Click **More info**.
+2. Click **Run anyway**.
 
-**Antivírus bloqueou o arquivo:**
-* Clique com botão direito no arquivo → **Propriedades** → marque **Desbloquear** → OK → rode de novo. (Ou, no PowerShell: `Unblock-File .\run.bat`)
-* Se o Defender remover o arquivo, vá em **Segurança do Windows → Proteção contra vírus → Allow an app through history** e restaure-o.
+**Antivirus blocked the file:**
+* Right-click the file → **Properties** → tick **Unblock** → OK → run it again. (Or, in PowerShell: `Unblock-File .\run.bat`)
+* If Defender removed the file, go to **Windows Security → Virus & threat protection → Allow an app through history** and restore it.
 
-**Quiser eliminar o aviso permanentemente** (opcional, só se confiar no projeto): adicione uma exclusão em *Segurança do Windows → Proteção contra vírus → Exclusões* para a pasta extraída. Recomendado: rode primeiro o [`restore/restore.sh`](restore/restore.sh) em modo de inspeção e leia o código — são ~400 linhas.
+**To remove the warning permanently** (optional, only if you trust the project): add an exclusion in *Windows Security → Virus & threat protection → Exclusions* for the extracted folder. Recommended: first run [`restore/restore.sh`](restore/restore.sh) in inspection mode and read the code — it's ~400 lines.
 
 ### macOS / Linux
 
-O macOS pode dizer *"não pode ser aberto porque não é de um desenvolvedor identificado"* (Gatekeeper). Solução: clique com botão direito no arquivo → **Abrir** → **Abrir**. Ou no terminal:
+macOS may say *"cannot be opened because it is from an unidentified developer"* (Gatekeeper). Fix: right-click the file → **Open** → **Open**. Or in the terminal:
 ```bash
 xattr -d com.apple.quarantine run_clean_hyperos.py
 ```
-No Linux, basta `chmod +x`.
+On Linux, just `chmod +x`.
 
-### Denunciar o falso positivo
+### Reporting the false positive
 
-Se quiser ajudar a "limpar" o nome do projeto, você pode reportar em:
-* **Microsoft:** [submit.microsoft.com/](https://www.microsoft.com/en-us/wdsi/filesubmission) (selecione "This file is not malware").
-* **VirusTotal:** abra [virustotal.com](https://www.virustotal.com) e use a opção de disputa de detecção em cada resultado.
-
-
----
-
-## 🔐 Segurança
-
-* **Zero root, zero risco de bootloop:** o script opera estritamente no espaço do usuário — `pm disable-user`, `pm uninstall -k --user 0` e `settings put`. Nenhuma partição, bootloader ou imagem do sistema é tocada. Você não precisa (nem deve) de root.
-* **Zero requisições de rede:** auditoria com captura de conexões a cada 50 ms durante uma execução completa — o `python3` abriu **0 sockets**. Os imports são apenas `subprocess`, `os`, `shutil` e `sys`: nenhum módulo de rede. Um job de CI valida isso a cada push.
-* **100% auditável:** ~400 linhas de Python sem download, sem ofuscação e sem payload. O `run.bat` apenas verifica se Python/ADB existem e, se faltarem, instala via `winget` exibindo o código do pacote na tela.
-* **100% reversível:** [`restore/`](restore/) versionado no repositório + backup gerado a cada execução em `backup_hyperos/`.
-* **Componentes essenciais preservados:** Security Center, PowerKeeper, Câmera, Play Store e o app de Mensagens da ROM Global nunca entram na lista de alvos.
-* Avisa o antivírus? É quase certo que seja [falso positivo](#-o-antivírus--smartscreen-acusou-de-vírus--é-falso-positivo) — a seção explica por quê e como resolver.
+If you'd like to help "clear" the project's name, you can report it at:
+* **Microsoft:** [submit.microsoft.com/](https://www.microsoft.com/en-us/wdsi/filesubmission) (choose "This file is not malware").
+* **VirusTotal:** open [virustotal.com](https://www.virustotal.com) and use the false positive dispute option on each detection.
 
 ---
 
-## 📂 Estrutura do Repositório
+## 🔐 Security
+
+* **Zero root, zero bootloop risk:** the script operates strictly in user space — `pm disable-user`, `pm uninstall -k --user 0` and `settings put`. No partition, bootloader or system image is touched. You don't need (and shouldn't use) root.
+* **Zero network requests:** audited by capturing connections every 50 ms during a full run — `python3` opened **0 sockets**. Imports are only `subprocess`, `os`, `shutil` and `sys`: no network module whatsoever. A CI job enforces this on every push.
+* **100% auditable:** ~400 lines of Python with no downloads, no obfuscation and no payload. `run.bat` only checks for Python/ADB and, if missing, installs them via `winget` showing the package ID on screen.
+* **100% reversible:** [`restore/`](restore/) versioned in the repository + a backup generated on every run in `backup_hyperos/`.
+* **Essential components preserved:** Security Center, PowerKeeper, Camera, Play Store and the Global ROM Messages app never enter the target list.
+* Antivirus warning? It is almost certainly a [false positive](#-antivirus--smartscreen-flagged-it-as-a-virus--is-it-a-false-positive) — the section above explains why and how to fix it.
+
+---
+
+## 📂 Repository Structure
 
 ```text
 CleanHyperOS/
-├── run_clean_hyperos.py   # Script principal com interface interativa e automação
-├── run.bat                # Launcher de 1 clique para Windows (só verifica Python/ADB)
-├── restore/               # Scripts de reversão versionados no repositório
-│   ├── restore.sh         #   Restauração para macOS / Linux
-│   ├── restore.ps1        #   Restauração para Windows (PowerShell)
-│   └── restore.bat        #   Wrapper para duplo clique no Windows
-├── script.md              # Manual técnico completo e prompt de referência
-├── README.md              # Documentação oficial
-├── LICENSE                # Licença MIT
-└── .gitignore             # Arquivos ignorados pelo Git
+├── run_clean_hyperos.py   # Main script with interactive UI and automation
+├── run.bat                # 1-click launcher for Windows (only checks Python/ADB)
+├── restore/               # Versioned rollback scripts
+│   ├── restore.sh         #   Restore for macOS / Linux
+│   ├── restore.ps1        #   Restore for Windows (PowerShell)
+│   └── restore.bat        #   Double-click wrapper for Windows
+├── script.md              # Full technical manual and reference prompt
+├── README.md              # Official documentation (English)
+├── README.pt-BR.md        # Documentation in Portuguese (Brazil)
+├── LICENSE                # MIT License
+└── .gitignore             # Files ignored by Git
 
-Backup gerado a cada execução (não versionado):
+Backup generated on every run (not versioned):
 backup_hyperos/
-├── all_system_packages.txt          # Pacotes de sistema antes da otimização
-├── currently_disabled_packages.txt  # O que já estava desativado antes
-├── device_properties.txt            # Propriedades do aparelho
-└── restore.sh / restore.ps1 / restore.bat  # Cópias dos restauradores
+├── all_system_packages.txt          # System packages before optimization
+├── currently_disabled_packages.txt  # What was already disabled
+├── device_properties.txt            # Device properties
+└── restore.sh / restore.ps1 / restore.bat  # Copies of the restore scripts
 ```
 
 ---
 
-## 🤝 Contribuições
+## 🤝 Contributions
 
-Contribuições são muito bem-vindas! Se você encontrou novos pacotes de telemetria ou melhorias para o HyperOS:
-1. Faça um Fork do projeto.
-2. Crie uma branch para sua modificação (`git checkout -b feature/novo-recurso`).
-3. Faça commit das suas alterações (`git commit -m 'Adiciona novo recurso'`).
-4. Envie para o branch (`git push origin feature/novo-recurso`).
-5. Abra um Pull Request.
+Contributions are very welcome! If you found new telemetry packages or HyperOS improvements:
+1. Fork the project.
+2. Create a branch for your change (`git checkout -b feature/my-feature`).
+3. Commit your changes (`git commit -m 'Add new feature'`).
+4. Push to the branch (`git push origin feature/my-feature`).
+5. Open a Pull Request.
 
 ---
 
-## 📄 Licença
+## 📄 License
 
-Distribuído sob a licença **MIT**. Consulte o arquivo [LICENSE](LICENSE) para obter mais informações.
+Distributed under the **MIT** license. See [LICENSE](LICENSE) for details.

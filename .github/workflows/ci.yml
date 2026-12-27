@@ -79,7 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           missing=0
-          for f in run_clean_hyperos.py run.bat README.md script.md LICENSE \
+          for f in run_clean_hyperos.py run.bat README.md README.pt-BR.md script.md LICENSE \
                    restore/restore.sh restore/restore.ps1 restore/restore.bat ; do
             if [ ! -f "$f" ] ; then
               echo "::error::Arquivo obrigatório ausente: $f"
@@ -142,7 +142,7 @@ jobs:
               return slugs
 
           errors = []
-          for md in ("README.md", "script.md"):
+          for md in ("README.md", "README.pt-BR.md", "script.md"):
               if not os.path.exists(md):
                   continue
               slugs = headings_and_slugs(md)
