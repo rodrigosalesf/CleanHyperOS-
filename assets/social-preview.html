@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif;
+    background: radial-gradient(1200px 700px at 78% 30%, #12303a 0%, #0d1117 55%, #0a0d12 100%);
+    color: #e6edf3;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 64px;
+    gap: 48px;
+  }
+  /* grade sutil de circuito */
+  body::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(120,200,220,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,200,220,.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at 30% 50%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at 30% 50%, #000 0%, transparent 78%);
+  }
+  .left { flex: 1; position: relative; z-index: 2; }
+  .eyebrow {
+    font-size: 17px; font-weight: 700; letter-spacing: .28em;
+    color: #2dd4bf; text-transform: uppercase; margin-bottom: 22px;
+  }
+  h1 {
+    font-size: 92px; font-weight: 800; letter-spacing: -.03em; line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 6px 40px rgba(45,212,191,.25);
+  }
+  .bar {
+    width: 132px; height: 7px; border-radius: 4px; margin: 26px 0 24px;
+    background: linear-gradient(90deg, #2dd4bf, #3b82f6);
+  }
+  .sub { font-size: 31px; font-weight: 500; color: #9aa7b4; line-height: 1.3; }
+  .sub b { color: #e6edf3; font-weight: 700; }
+  .pills { display: flex; gap: 14px; margin-top: 40px; }
+  .pill {
+    font-size: 18px; font-weight: 700; padding: 11px 22px; border-radius: 999px;
+    background: rgba(45,212,191,.10); color: #5eead4;
+    border: 1.5px solid rgba(45,212,191,.45);
+  }
+  .pill.alt { background: rgba(59,130,246,.10); color: #93c5fd; border-color: rgba(59,130,246,.45); }
+  .pill.alt2 { background: rgba(255,255,255,.06); color: #cbd5e1; border-color: rgba(255,255,255,.22); }
+
+  /* ---------- celular ---------- */
+  .right { position: relative; z-index: 2; flex: 0 0 auto; }
+  .phone {
+    width: 300px; height: 540px; border-radius: 44px;
+    background: linear-gradient(160deg, #1c2430, #0b0f14);
+    border: 3px solid #2b3644;
+    box-shadow: 0 40px 90px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.07);
+    padding: 22px 20px; position: relative;
+  }
+  .notch {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    width: 96px; height: 20px; border-radius: 0 0 14px 14px; background: #0b0f14;
+  }
+  .screen-head { margin-top: 34px; display: flex; align-items: center; gap: 12px; }
+  .shield {
+    width: 46px; height: 46px; border-radius: 14px; flex: 0 0 auto;
+    background: linear-gradient(150deg, #22c55e, #15803d);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 26px; font-weight: 800;
+    box-shadow: 0 8px 24px rgba(34,197,94,.35);
+  }
+  .screen-title { font-size: 26px; font-weight: 800; color: #fff; line-height: 1.1; }
+  .screen-title span { display: block; font-size: 15px; font-weight: 600; color: #5eead4; letter-spacing: .1em; }
+  .rows { margin-top: 24px; display: flex; flex-direction: column; gap: 13px; }
+  .row {
+    display: flex; align-items: center; gap: 13px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 15px; padding: 13px 15px;
+  }
+  .ico { width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto; }
+  .txt { flex: 1; }
+  .l1 { height: 9px; border-radius: 5px; background: rgba(255,255,255,.28); }
+  .l2 { height: 7px; border-radius: 5px; background: rgba(255,255,255,.12); margin-top: 7px; width: 62%; }
+  .tick {
+    width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto;
+    background: rgba(34,197,94,.18); color: #4ade80;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800;
+  }
+  .noads {
+    position: absolute; top: -30px; right: -46px;
+    background: linear-gradient(150deg, #f97316, #ea580c);
+    color: #fff; font-size: 22px; font-weight: 800; letter-spacing: .06em;
+    padding: 13px 24px; border-radius: 14px; transform: rotate(-7deg);
+    box-shadow: 0 18px 40px rgba(234,88,12,.45);
+    border: 2px solid rgba(255,255,255,.25);
+  }
+  .glow {
+    position: absolute; right: -60px; top: 40px; width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(45,212,191,.20), transparent 62%);
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+
+  <div class="left">
+    <div class="eyebrow">Xiaomi · Redmi · POCO</div>
+    <h1>CleanHyperOS</h1>
+    <div class="bar"></div>
+    <div class="sub"><b>Debloater &amp; Optimizer</b><br>for HyperOS &amp; MIUI</div>
+    <div class="pills">
+      <div class="pill">No Root</div>
+      <div class="pill alt">100% Reversible</div>
+      <div class="pill alt2">Zero Telemetry</div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="noads">NO ADS</div>
+      <div class="screen-head">
+        <div class="shield">✓</div>
+        <div class="screen-title">Optimized<span>0 BLOATWARE</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="ico" style="background:linear-gradient(150deg,#f97316,#c2410c)"></div><div class="txt"><div class="l1" style="width:78%"></div><div class="l2"></div></div><div class="tick">✓</div></div>
+        <div class="row"><div class="ico" style="background:linear-gradient(150deg,#3b82f6,#1d4ed8)"></div><div class="txt"><div class="l1" style="width:64%"></div><div class="l2" style="width:48%"></div></div><div class="tick">✓</div></div>
+        <div class="row"><div class="ico" style="background:linear-gradient(150deg,#a855f7,#7e22ce)"></div><div class="txt"><div class="l1" style="width:84%"></div><div class="l2" style="width:55%"></div></div><div class="tick">✓</div></div>
+        <div class="row"><div class="ico" style="background:linear-gradient(150deg,#22c55e,#15803d)"></div><div class="txt"><div class="l1" style="width:70%"></div><div class="l2" style="width:42%"></div></div><div class="tick">✓</div></div>
+        <div class="row"><div class="ico" style="background:linear-gradient(150deg,#e11d48,#9f1239)"></div><div class="txt"><div class="l1" style="width:58%"></div><div class="l2" style="width:66%"></div></div><div class="tick">✓</div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

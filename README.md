@@ -228,6 +228,9 @@ CleanHyperOS/
 ├── script.md              # Full technical manual and reference prompt
 ├── README.md              # Official documentation (English)
 ├── README.pt-BR.md        # Documentation in Portuguese (Brazil)
+├── assets/
+│   ├── social-preview.png     # Open Graph banner (1280×640) for shared links
+│   └── social-preview.html    # Editable source of that banner
 ├── LICENSE                # MIT License
 └── .gitignore             # Files ignored by Git
 
