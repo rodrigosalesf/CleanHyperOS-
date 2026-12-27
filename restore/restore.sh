@@ -12,6 +12,12 @@
 # Este script NAO exige root. Ele apenas usa os mesmos comandos ADB
 # (pm enable / pm install-existing / settings put) que a ferramenta usa.
 # =============================================================================
+# shellcheck disable=SC2094,SC2086
+#   SC2094: "$SYS_LIST"/"$DIS_LIST" sao apenas LIDOS por este script
+#           (grep + loop de leitura). Nenhuma escrita acontece neles, entao o
+#           aviso de "ler e escrever o mesmo arquivo" nao se aplica.
+#   SC2086: a divisao de `set -- $pair` e INTENCIONAL — a linha e
+#           "<namespace> <chave>" e precisamos de $1 e $2 separados.
 set -uo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"

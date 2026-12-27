@@ -8,7 +8,8 @@
 
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20HyperOS%20%7C%20MIUI-orange.svg)](https://www.mi.com)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![ADB Safe](https://img.shields.io/badge/Root-NÃO%20Necessário-success.svg)](#-seguran%C3%A7a)
+[![ADB Safe](https://img.shields.io/badge/Root-N%C3%A3o%20Necess%C3%A1rio-success.svg)](#-seguran%C3%A7a)
+[![CI](https://github.com/rodrigosalesf/CleanHyperOS-/actions/workflows/ci.yml/badge.svg)](https://github.com/rodrigosalesf/CleanHyperOS-/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-Auto--Instalado-brightgreen.svg)](https://www.python.org/)
 
 ---
@@ -199,6 +200,17 @@ Se quiser ajudar a "limpar" o nome do projeto, você pode reportar em:
 * **Microsoft:** [submit.microsoft.com/](https://www.microsoft.com/en-us/wdsi/filesubmission) (selecione "This file is not malware").
 * **VirusTotal:** abra [virustotal.com](https://www.virustotal.com) e use a opção de disputa de detecção em cada resultado.
 
+
+---
+
+## 🔐 Segurança
+
+* **Zero root, zero risco de bootloop:** o script opera estritamente no espaço do usuário — `pm disable-user`, `pm uninstall -k --user 0` e `settings put`. Nenhuma partição, bootloader ou imagem do sistema é tocada. Você não precisa (nem deve) de root.
+* **Zero requisições de rede:** auditoria com captura de conexões a cada 50 ms durante uma execução completa — o `python3` abriu **0 sockets**. Os imports são apenas `subprocess`, `os`, `shutil` e `sys`: nenhum módulo de rede. Um job de CI valida isso a cada push.
+* **100% auditável:** ~400 linhas de Python sem download, sem ofuscação e sem payload. O `run.bat` apenas verifica se Python/ADB existem e, se faltarem, instala via `winget` exibindo o código do pacote na tela.
+* **100% reversível:** [`restore/`](restore/) versionado no repositório + backup gerado a cada execução em `backup_hyperos/`.
+* **Componentes essenciais preservados:** Security Center, PowerKeeper, Câmera, Play Store e o app de Mensagens da ROM Global nunca entram na lista de alvos.
+* Avisa o antivírus? É quase certo que seja [falso positivo](#-o-antivírus--smartscreen-acusou-de-vírus--é-falso-positivo) — a seção explica por quê e como resolver.
 
 ---
 

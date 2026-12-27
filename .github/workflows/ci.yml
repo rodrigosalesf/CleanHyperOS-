@@ -1,0 +1,176 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Valida scripts e documentação
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # -----------------------------------------------------------------
+      # 1. Python
+      # -----------------------------------------------------------------
+      - name: 🐍 Python — sintaxe
+        run: python3 -m py_compile run_clean_hyperos.py
+
+      - name: 🐍 Python — nenhum módulo de rede
+        # Garante a promessa do projeto: o CleanHyperOS NÃO faz requisições.
+        # Qualquer import de rede aqui é uma regressão de segurança.
+        run: |
+          set -euo pipefail
+          banned='requests|urllib|http\.client|socket|ssl|ftplib|telnetlib|smtplib|poplib|imaplib|xmlrpc|aiohttp|httpx|telnetlib3'
+          if grep -REn "^[[:space:]]*(import|from)[[:space:]]+($banned)([[:space:].]|$)" --include='*.py' . ; then
+            echo "::error::Módulo de rede detectado em código Python — o projeto não deve fazer requisições HTTP."
+            exit 1
+          fi
+          echo "OK — nenhum módulo de rede nos scripts Python."
+
+      # -----------------------------------------------------------------
+      # 2. Shell (macOS / Linux)
+      # -----------------------------------------------------------------
+      - name: 🐚 Shell — sintaxe
+        run: |
+          bash -n restore/restore.sh
+          chmod +x restore/restore.sh
+          echo "OK — bash -n"
+
+      - name: 🐚 ShellCheck (nível máximo)
+        run: |
+          command -v shellcheck >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck)
+          shellcheck --version
+          shellcheck restore/restore.sh
+
+      # -----------------------------------------------------------------
+      # 3. Windows — impede regressão do gatilho de antivírus
+      # -----------------------------------------------------------------
+      - name: 🪟 run.bat — proíbe download/execução silenciosa
+        run: |
+          set -euo pipefail
+          # Padrões que motores heurísticos classificam como maliciosos e que
+          # já foram removidos na v1.1.0. Não podem voltar.
+          pattern='invoke-webrequest|start-process|certutil|bitsadmin|frombase64|powershell[^"]*-enc(odedcommand)?|executionpolicy[[:space:]]+bypass[[:space:]]+-command'
+          if grep -Ein "$pattern" run.bat ; then
+            echo "::error::run.bat contém padrão de download/execução silenciosa (gatilho de falso positivo de antivírus)."
+            exit 1
+          fi
+          echo "OK — run.bat não baixa nem executa binários silenciosamente."
+
+      # -----------------------------------------------------------------
+      # 4. Estrutura e privacidade
+      # -----------------------------------------------------------------
+      - name: 📂 Estrutura obrigatória
+        run: |
+          set -euo pipefail
+          missing=0
+          for f in run_clean_hyperos.py run.bat README.md script.md LICENSE \
+                   restore/restore.sh restore/restore.ps1 restore/restore.bat ; do
+            if [ ! -f "$f" ] ; then
+              echo "::error::Arquivo obrigatório ausente: $f"
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ] && echo "OK — todos os arquivos presentes."
+
+      - name: 🔒 backup_hyperos/ nunca pode ser versionado
+        # O backup contém getprop completo do aparelho (serial, IMEI parcial,
+        # etc.) — é informação do dispositivo do usuário e fica local.
+        run: |
+          set -euo pipefail
+          if ! grep -q '^backup_hyperos/' .gitignore ; then
+            echo "::error::.gitignore não ignora backup_hyperos/ — vazaria dados do aparelho de quem usa a ferramenta."
+            exit 1
+          fi
+          if git ls-files --error-unmatch backup_hyperos 2>/dev/null ; then
+            echo "::error::backup_hyperos/ está versionado no repositório."
+            exit 1
+          fi
+          echo "OK — backup de dispositivo fora do Git."
+
+      # -----------------------------------------------------------------
+      # 5. README — links internos e âncoras
+      # -----------------------------------------------------------------
+      - name: 🔗 README — links internos e âncoras quebrados
+        run: |
+          python3 - <<'PYEOF'
+          import os
+          import re
+          import sys
+          import unicodedata
+          from urllib.parse import unquote
+
+          def github_slug(text: str) -> str:
+              """Réplica do slugger do GitHub (github-slugger)."""
+              kept = []
+              for ch in text:
+                  cat = unicodedata.category(ch)
+                  if cat.startswith(("L", "N")) or ch in "- ":
+                      kept.append(ch.lower())
+              return "".join(kept).replace(" ", "-")
+
+          def headings_and_slugs(md_path):
+              slugs = {}
+              seen = {}
+              with open(md_path, encoding="utf-8") as fh:
+                  for line in fh:
+                      m = re.match(r"^#{1,6}\s+(.*)$", line)
+                      if not m:
+                          continue
+                      slug = github_slug(m.group(1).strip())
+                      if slug in seen:
+                          seen[slug] += 1
+                          slug = f"{slug}-{seen[slug]}"
+                      else:
+                          seen[slug] = 0
+                      slugs[slug] = m.group(1).strip()
+              return slugs
+
+          errors = []
+          for md in ("README.md", "script.md"):
+              if not os.path.exists(md):
+                  continue
+              slugs = headings_and_slugs(md)
+              with open(md, encoding="utf-8") as fh:
+                  content = fh.read()
+
+              for m in re.finditer(r"\]\(([^()\s]+)\)", content):
+                  target = m.group(1)
+                  if target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  if target.startswith("#"):
+                      # Âncoras podem vir percent-encoded (#-seguran%C3%A7a)
+                      anchor = unquote(target[1:])
+                      if anchor not in slugs:
+                          line = content[:m.start()].count("\n") + 1
+                          errors.append(
+                              f"{md}:{line} âncora quebrada: {target} "
+                              f"(não corresponde a nenhum título)"
+                          )
+                      continue
+                  path = target.split("#", 1)[0]
+                  if path and not os.path.exists(path):
+                      line = content[:m.start()].count("\n") + 1
+                      errors.append(f"{md}:{line} arquivo inexistente: {path}")
+
+          if errors:
+              for err in errors:
+                  print(f"::error::{err}")
+              sys.exit(1)
+          print("OK — nenhum link interno ou âncora quebrado.")
+          PYEOF
