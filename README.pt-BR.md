@@ -9,6 +9,28 @@
 
 ---
 
+## 🤖 Quer que uma IA execute por você? (Sem burocracia)
+
+Não quer instalar nada nem digitar comandos? Você pode pedir para uma IA fazer tudo por você. Basta copiar o prompt abaixo e colar na IA de sua preferência (**Claude**, **ChatGPT / Codex**, **OpenCode** ou qualquer outra):
+
+```
+📱 Quero otimizar meu celular Xiaomi / Redmi / POCO com o CleanHyperOS.
+O projeto está em: https://github.com/rodrigosalesf/CleanHyperOSDebloater
+
+Por favor, faça o seguinte passo a passo para mim:
+1. Baixe o projeto (ZIP ou git clone).
+2. Extraia/entre na pasta.
+3. Verifique se Python 3 e ADB estão instalados (se não estiver, instale).
+4. Conecte meu celular Android via USB com Depuração USB ativada.
+5. Rode: python3 run_clean_hyperos.py --dry-run   (para simular primeiro)
+6. Se tudo estiver ok, rode: python3 run_clean_hyperos.py --auto
+7. Mostre o resultado final e me avise se algo falhar.
+```
+
+A IA vai ler o código do repositório e executar cada etapa para você, sem que você precise tocar no terminal.
+
+---
+
 ## 📱 Sobre a Compatibilidade de Versões
 
 O CleanHyperOS suporta **todas as versões abaixo**. A versão do seu aparelho é detectada automaticamente ao conectar o celular:
