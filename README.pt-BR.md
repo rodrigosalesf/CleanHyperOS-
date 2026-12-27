@@ -5,13 +5,13 @@
 > **Otimizador, Debloater e Proteção de Privacidade em 1 Clique para celulares Xiaomi, Redmi e POCO (HyperOS & MIUI).**
 > Deixe seu celular mais rápido, sem anúncios do sistema, livre de aplicativos inúteis de fábrica (bloatware) e com muito mais bateria — sem precisar de root!
 
-[![Download ZIP](https://img.shields.io/badge/Download-Baixar%20Vers%C3%A3o%20Pronta%20(ZIP)-success?style=for-the-badge&logo=windows)](https://github.com/rodrigosalesf/CleanHyperOS-/archive/refs/heads/main.zip)
-[![Releases](https://img.shields.io/github/v/release/rodrigosalesf/CleanHyperOS-?style=for-the-badge&logo=github&label=release)](https://github.com/rodrigosalesf/CleanHyperOS-/releases)
+[![Download ZIP](https://img.shields.io/badge/Download-Baixar%20Vers%C3%A3o%20Pronta%20(ZIP)-success?style=for-the-badge&logo=windows)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/archive/refs/heads/main.zip)
+[![Releases](https://img.shields.io/github/v/release/rodrigosalesf/CleanHyperOSDebloater?style=for-the-badge&logo=github&label=release)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/releases)
 
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20HyperOS%20%7C%20MIUI-orange.svg)](https://www.mi.com)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![ADB Safe](https://img.shields.io/badge/Root-N%C3%A3o%20Necess%C3%A1rio-success.svg)](#-seguran%C3%A7a)
-[![CI](https://github.com/rodrigosalesf/CleanHyperOS-/actions/workflows/ci.yml/badge.svg)](https://github.com/rodrigosalesf/CleanHyperOS-/actions/workflows/ci.yml)
+[![CI](https://github.com/rodrigosalesf/CleanHyperOSDebloater/actions/workflows/ci.yml/badge.svg)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-Auto--Instalado-brightgreen.svg)](https://www.python.org/)
 
 ---
@@ -21,7 +21,7 @@
 Não entende de programação? Não se preocupe! O **CleanHyperOS** foi feito para você só dar dois cliques e esperar a mágica acontecer:
 
 ### 📥 1. Baixar o Projeto
-* Clique no botão verde acima ou [**Clique Aqui para Baixar o ZIP**](https://github.com/rodrigosalesf/CleanHyperOS-/archive/refs/heads/main.zip).
+* Clique no botão verde acima ou [**Clique Aqui para Baixar o ZIP**](https://github.com/rodrigosalesf/CleanHyperOSDebloater/archive/refs/heads/main.zip).
 * Extraia a pasta baixada em qualquer lugar do seu computador (por exemplo, na Área de Trabalho ou Downloads).
 
 ### 🔌 2. Conectar o Celular no PC

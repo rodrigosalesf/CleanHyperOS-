@@ -5,13 +5,13 @@
 > **One-click optimizer, debloater and privacy suite for Xiaomi, Redmi and POCO phones (HyperOS & MIUI).**
 > Make your phone faster, free of system ads, rid of useless factory apps (bloatware) and with much longer battery life — **no root required!**
 
-[![Download ZIP](https://img.shields.io/badge/Download-Get%20the%20Ready%20Made%20Version%20(ZIP)-success?style=for-the-badge&logo=windows)](https://github.com/rodrigosalesf/CleanHyperOS-/archive/refs/heads/main.zip)
-[![Releases](https://img.shields.io/github/v/release/rodrigosalesf/CleanHyperOS-?style=for-the-badge&logo=github&label=release)](https://github.com/rodrigosalesf/CleanHyperOS-/releases)
+[![Download ZIP](https://img.shields.io/badge/Download-Get%20the%20Ready%20Made%20Version%20(ZIP)-success?style=for-the-badge&logo=windows)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/archive/refs/heads/main.zip)
+[![Releases](https://img.shields.io/github/v/release/rodrigosalesf/CleanHyperOSDebloater?style=for-the-badge&logo=github&label=release)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/releases)
 
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20HyperOS%20%7C%20MIUI-orange.svg)](https://www.mi.com)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![ADB Safe](https://img.shields.io/badge/Root-Not%20Required-success.svg)](#-security)
-[![CI](https://github.com/rodrigosalesf/CleanHyperOS-/actions/workflows/ci.yml/badge.svg)](https://github.com/rodrigosalesf/CleanHyperOS-/actions/workflows/ci.yml)
+[![CI](https://github.com/rodrigosalesf/CleanHyperOSDebloater/actions/workflows/ci.yml/badge.svg)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-Auto--Installed-brightgreen.svg)](https://www.python.org/)
 
 ---
@@ -21,7 +21,7 @@
 Not a programmer? No problem — **CleanHyperOS** was built so you can just double-click and watch the magic happen:
 
 ### 📥 1. Download the Project
-* Click the green button above or [**Click Here to Download the ZIP**](https://github.com/rodrigosalesf/CleanHyperOS-/archive/refs/heads/main.zip).
+* Click the green button above or [**Click Here to Download the ZIP**](https://github.com/rodrigosalesf/CleanHyperOSDebloater/archive/refs/heads/main.zip).
 * Extract the folder anywhere on your computer (for example, Desktop or Downloads).
 
 ### 🔌 2. Connect the Phone to the PC
