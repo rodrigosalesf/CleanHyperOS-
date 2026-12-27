@@ -115,7 +115,7 @@ adb shell pm get-max-users
 
 ## PHASE 2: Comprehensive Backup & Restore Script Generation
 
-Before modifying any package, dump the current system state and create both Windows batch (`restore.bat`) and Linux/macOS shell (`restore.sh`) rollback scripts.
+Before modifying any package, dump the current system state and copy the checked-in rollback scripts (`restore/restore.sh`, `restore/restore.ps1`, `restore/restore.bat`) into `backup_hyperos/`.
 
 ```bash
 # 1. Create a local backup directory
@@ -127,7 +127,7 @@ adb shell pm list packages -d > ./backup_hyperos/currently_disabled_packages.txt
 adb shell getprop > ./backup_hyperos/device_properties.txt
 ```
 
-Generate `./backup_hyperos/restore.bat` and `./backup_hyperos/restore.sh` to allow instantaneous rollback for all modified packages and settings:
+Copy `./restore/restore.sh` and `./restore/restore.bat` into `./backup_hyperos/` so the backup folder stays self-contained and allows instantaneous rollback for all modified packages and settings:
 ```bash
 # Template for each package:
 adb shell pm enable <package>

@@ -1,5 +1,6 @@
 import subprocess
 import os
+import shutil
 import sys
 
 def run_adb(args):
@@ -169,16 +170,39 @@ def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     backup_dir = os.path.join(script_dir, "backup_hyperos")
     os.makedirs(backup_dir, exist_ok=True)
-    sys_pkgs, _, _ = run_shell("pm list packages -s")
-    with open(os.path.join(backup_dir, "all_system_packages.txt"), "w", encoding="utf-8") as f:
-        f.write(sys_pkgs)
-    dis_pkgs, _, _ = run_shell("pm list packages -d")
-    with open(os.path.join(backup_dir, "currently_disabled_packages.txt"), "w", encoding="utf-8") as f:
-        f.write(dis_pkgs)
+
+    baseline_file = os.path.join(backup_dir, "all_system_packages.txt")
+    baseline_exists = os.path.isfile(baseline_file)
+
+    if baseline_exists:
+        # Never overwrite the original baseline: a second run would capture the
+        # already-optimized state and break the rollback.
+        print("✓ Backup original já existe — preservando o estado inicial (baseline intacta)")
+    else:
+        sys_pkgs, _, _ = run_shell("pm list packages -s")
+        with open(baseline_file, "w", encoding="utf-8") as f:
+            f.write(sys_pkgs)
+        dis_pkgs, _, _ = run_shell("pm list packages -d")
+        with open(os.path.join(backup_dir, "currently_disabled_packages.txt"), "w", encoding="utf-8") as f:
+            f.write(dis_pkgs)
+        print("✓ Backup salvo em ./backup_hyperos")
+
+    # device_properties.txt is a read-only snapshot, safe to refresh on every run
     props, _, _ = run_shell("getprop")
     with open(os.path.join(backup_dir, "device_properties.txt"), "w", encoding="utf-8") as f:
         f.write(props)
-    print("✓ Backup salvo em ./backup_hyperos")
+
+    # Copy the rollback scripts (restore.sh / restore.ps1 / restore.bat) so that
+    # the backup folder is fully self-contained and reversible.
+    restore_src = os.path.join(script_dir, "restore")
+    copied = []
+    for name in ("restore.sh", "restore.ps1", "restore.bat"):
+        src = os.path.join(restore_src, name)
+        if os.path.isfile(src):
+            shutil.copy2(src, os.path.join(backup_dir, name))
+            copied.append(name)
+    if copied:
+        print("✓ Scripts de restauração preparados em ./backup_hyperos: " + ", ".join(copied))
 
     # Build target packages list
     targets = []

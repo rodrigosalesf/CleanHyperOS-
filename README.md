@@ -31,7 +31,7 @@ Não entende de programação? Não se preocupe! O **CleanHyperOS** foi feito pa
 ### ⚡ 3. Rodar a Otimização
 * Entre na pasta que você extraiu e dê **duplo clique no arquivo `run.bat`**.
 * **Pronto!** O inicializador cuida de tudo:
-  - Se seu PC não tiver o Python ou o ADB instalados, ele baixa e instala tudo de forma transparente.
+  - Se seu PC não tiver o Python ou o ADB, ele instala automaticamente via **winget** (ferramenta oficial da Microsoft).
   - Na tela, você escolhe se quer o **Modo Rápido [1]** (faz tudo sozinho em segundos) ou o **Modo Guiado [2]** (pergunta o que você quer manter).
   - Um backup de segurança é criado antes de qualquer ação. Se um dia quiser reverter, basta rodar o restaurador gerado!
 
@@ -83,7 +83,7 @@ Antes de rodar a ferramenta em qualquer aparelho, fique atento:
 ## 🛠️ Pré-requisitos & Instalação Automática
 
 > [!TIP]
-> **Zero Dificuldade no Windows:** Você não precisa se preocupar em instalar nada manualmente. O inicializador `run.bat` detecta automaticamente se o **Python** ou o **ADB** estão faltando e realiza o download e a instalação silenciosa para você!
+> **Zero Dificuldade no Windows:** Você não precisa se preocupar em instalar nada manualmente. O inicializador `run.bat` detecta automaticamente se o **Python** ou o **ADB** estão faltando e os instala pelo **winget** (ferramenta oficial da Microsoft), exibindo o código do pacote na tela. Ele **não** baixa nem executa instaladores silenciosamente — veja [falsos positivos de antivírus](#-o-antivírus--smartscreen-acusou-de-vírus--é-falso-positivo).
 
 ### Requisitos Gerais:
 1. **Computador:** Windows 10/11, Linux ou macOS.
@@ -133,11 +133,72 @@ python run_clean_hyperos.py --auto
 
 ## 🔄 Como Reverter (Rollback / Restauração)
 
-Sempre que a ferramenta é executada, ela cria automaticamente uma pasta `backup_hyperos` com a lista dos seus pacotes originais e scripts de restauração instantânea.
+Sempre que a ferramenta é executada, ela cria automaticamente a pasta `backup_hyperos/` com:
+* `all_system_packages.txt` — lista de pacotes de sistema antes da otimização.
+* `currently_disabled_packages.txt` — o que **já estava desativado** antes (nunca é reativado por engano).
+* `device_properties.txt` — todas as propriedades do aparelho.
+* `restore.sh` / `restore.ps1` / `restore.bat` — cópias dos restauradores, que vêm do diretório [`restore/`](restore/) do repositório.
 
-Para desfazer as alterações e restaurar os aplicativos originais:
-* **No Windows:** Dê duplo clique em `backup_hyperos\restore.bat`.
-* **No Linux / macOS:** Execute no terminal `./backup_hyperos/restore.sh`.
+O restaurador **só desfaz o que a ferramenta mexeu**: reativa e reinstala pacotes, e devolve DNS, animações, telemetria, appops e notificações aos valores originais.
+
+Para desfazer as alterações:
+* **No Windows:** dê duplo clique em `backup_hyperos\restore.bat`.
+* **No Linux / macOS:** `chmod +x backup_hyperos/restore.sh && ./backup_hyperos/restore.sh`
+* Depois, **reinicie o celular**.
+
+> Os scripts também ficam no repositório em [`restore/`](restore/), então você pode inspecioná-los **antes** de rodar qualquer coisa.
+
+---
+
+## 🛡️ O antivírus / SmartScreen acusou de vírus — é falso positivo?
+
+**Não é vírus.** Esses alertas aparecem por motivos previsíveis em ferramentas de ADB de terceiros:
+
+1. **Script não assinado digitalmente.** Nenhum projeto open source gratuito tem certificado de assinatura code-signing (custa centenas de dólares/ano). Windows Defender, SmartScreen, Chrome Safe Browsing e o próprio GitHub classificam *qualquer* arquivo `.bat`/`.zip` baixado da internet como "não confiável".
+2. **Nome heurístico genérico.** Termos como "Clean", "Optimizer", "HyperOS" ou "Auto" em scripts que mexem em `pm uninstall` fazem o motor heurístico classificar como *Trojan:Script/Wacatac* ou *PUA:Win32* — a mesma categoria dada a qualquer debloater (ADB Clean, Universal Android Debloater, etc.).
+3. **Arquivos `.bat`/`.sh` por natureza.** Qualquer lote que chama `adb`, `pm` ou `settings put` dispara heurística, independentemente do conteúdo.
+
+### O que o script faz de verdade (transparência)
+
+O `run_clean_hyperos.py` **não** contém downloads, payloads, ofuscção ou conexões de rede. Ele só executa, via `adb`, comandos documentados do Android:
+
+| Tipo | Comandos usados |
+|---|---|
+| Backup (leitura) | `adb shell pm list packages -s/-d`, `adb shell getprop` |
+| Desativar app | `adb shell pm disable-user --user 0 <pkg>` |
+| Remover app | `adb shell pm uninstall -k --user 0 <pkg>` (reversível com `pm install-existing`) |
+| Ajustes | `adb shell settings put/delete`, `adb shell cmd device_config` |
+| Isolamento | `adb shell cmd appops set`, `adb shell am set-standby-bucket` |
+| Restauração | `adb shell pm enable`, `adb shell pm install-existing` |
+
+O `run.bat` **só** verifica se Python/ADB existem e, se faltarem, instala via **winget** (ferramenta oficial da Microsoft) mostrando o código do pacote na tela — ele **não** baixa nem executa instaladores silenciosamente.
+
+### Como rodar mesmo assim (Windows)
+
+**SmartScreen** (tela azul "Windows protegeu o computador"):
+1. Clique em **Mais informações**.
+2. Clique em **Executar assim mesmo**.
+
+**Antivírus bloqueou o arquivo:**
+* Clique com botão direito no arquivo → **Propriedades** → marque **Desbloquear** → OK → rode de novo. (Ou, no PowerShell: `Unblock-File .\run.bat`)
+* Se o Defender remover o arquivo, vá em **Segurança do Windows → Proteção contra vírus → Allow an app through history** e restaure-o.
+
+**Quiser eliminar o aviso permanentemente** (opcional, só se confiar no projeto): adicione uma exclusão em *Segurança do Windows → Proteção contra vírus → Exclusões* para a pasta extraída. Recomendado: rode primeiro o [`restore/restore.sh`](restore/restore.sh) em modo de inspeção e leia o código — são ~400 linhas.
+
+### macOS / Linux
+
+O macOS pode dizer *"não pode ser aberto porque não é de um desenvolvedor identificado"* (Gatekeeper). Solução: clique com botão direito no arquivo → **Abrir** → **Abrir**. Ou no terminal:
+```bash
+xattr -d com.apple.quarantine run_clean_hyperos.py
+```
+No Linux, basta `chmod +x`.
+
+### Denunciar o falso positivo
+
+Se quiser ajudar a "limpar" o nome do projeto, você pode reportar em:
+* **Microsoft:** [submit.microsoft.com/](https://www.microsoft.com/en-us/wdsi/filesubmission) (selecione "This file is not malware").
+* **VirusTotal:** abra [virustotal.com](https://www.virustotal.com) e use a opção de disputa de detecção em cada resultado.
+
 
 ---
 
@@ -146,11 +207,22 @@ Para desfazer as alterações e restaurar os aplicativos originais:
 ```text
 CleanHyperOS/
 ├── run_clean_hyperos.py   # Script principal com interface interativa e automação
-├── run.bat                # Launcher de 1 clique para Windows
+├── run.bat                # Launcher de 1 clique para Windows (só verifica Python/ADB)
+├── restore/               # Scripts de reversão versionados no repositório
+│   ├── restore.sh         #   Restauração para macOS / Linux
+│   ├── restore.ps1        #   Restauração para Windows (PowerShell)
+│   └── restore.bat        #   Wrapper para duplo clique no Windows
 ├── script.md              # Manual técnico completo e prompt de referência
 ├── README.md              # Documentação oficial
 ├── LICENSE                # Licença MIT
 └── .gitignore             # Arquivos ignorados pelo Git
+
+Backup gerado a cada execução (não versionado):
+backup_hyperos/
+├── all_system_packages.txt          # Pacotes de sistema antes da otimização
+├── currently_disabled_packages.txt  # O que já estava desativado antes
+├── device_properties.txt            # Propriedades do aparelho
+└── restore.sh / restore.ps1 / restore.bat  # Cópias dos restauradores
 ```
 
 ---

@@ -7,6 +7,12 @@ echo ======================================================================
 echo                 CleanHyperOS - Inicializador Inteligente
 echo ======================================================================
 echo.
+echo [INFO] Este inicializador APENAS verifica se Python e ADB ja existem
+echo        no seu computador e, em seguida, roda run_clean_hyperos.py.
+echo        Ele NAO baixa nem executa nenhum instalador silenciosamente.
+echo        As unicas instalacoes possiveis sao feitas pela ferramenta
+echo        oficial da Microsoft (winget), com o codigo do pacote na tela.
+echo.
 
 :: 1. Verificar se Python esta instalado
 set "PY_CMD="
@@ -17,15 +23,34 @@ if not defined PY_CMD (
 
 if not defined PY_CMD (
     echo [!] Python 3 nao foi encontrado no seu computador.
-    echo [*] Iniciando instalacao automatica do Python...
-    echo.
     where winget >nul 2>&1
     if !ERRORLEVEL! equ 0 (
         echo [*] Instalando Python via winget (Windows Package Manager)...
-        winget install --id Python.Python.3.12 -e --silent --accept-source-agreements --accept-package-agreements
+        echo     Codigo do pacote: Python.Python.3.12
+        winget install --id Python.Python.3.12 -e --accept-source-agreements --accept-package-agreements
+        if !ERRORLEVEL! neq 0 (
+            echo.
+            echo [X] winget nao conseguiu instalar o Python automaticamente.
+            echo     Instale manualmente (leva 1 minuto):
+            echo       1. Abra https://www.python.org/downloads/
+            echo       2. Baixe o instalador oficial e rode-o
+            echo       3. MARQUE a opcao "Add python.exe to PATH"
+            echo       4. Rode este arquivo (run.bat) novamente
+            echo.
+            pause
+            exit /b 1
+        )
     ) else (
-        echo [*] Baixando instalador oficial do Python via PowerShell...
-        powershell -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe' -OutFile '%TEMP%\python_installer.exe'; Start-Process -FilePath '%TEMP%\python_installer.exe' -ArgumentList '/quiet InstallAllUsers=0 PrependPath=1' -Wait; Remove-Item '%TEMP%\python_installer.exe'"
+        echo.
+        echo [X] O winget nao esta disponivel neste Windows.
+        echo     Instale o Python manualmente (leva 1 minuto):
+        echo       1. Abra https://www.python.org/downloads/
+        echo       2. Baixe o instalador oficial e rode-o
+        echo       3. MARQUE a opcao "Add python.exe to PATH"
+        echo       4. Rode este arquivo (run.bat) novamente
+        echo.
+        pause
+        exit /b 1
     )
 
     :: Tentar localizar o Python recem-instalado
@@ -51,18 +76,24 @@ if !ERRORLEVEL! neq 0 (
     if exist "%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe" (
         set "PATH=%LOCALAPPDATA%\Android\Sdk\platform-tools;!PATH!"
     ) else (
-        echo [!] ADB (Android Debug Bridge) nao foi encontrado no sistema.
-        echo [*] Instalando Google Platform Tools via winget...
         where winget >nul 2>&1
         if !ERRORLEVEL! equ 0 (
-            winget install Google.PlatformTools --version 37.0.1 -e --silent --accept-source-agreements --accept-package-agreements
+            echo [!] ADB (Android Debug Bridge) nao foi encontrado no sistema.
+            echo [*] Instalando Google Platform Tools via winget...
+            echo     Codigo do pacote: Google.PlatformTools
+            winget install --id Google.PlatformTools -e --accept-source-agreements --accept-package-agreements
+            if !ERRORLEVEL! neq 0 (
+                echo [AVISO] winget nao conseguiu instalar o ADB.
+            )
             :: Tentar localizar adb instalado pelo winget se ainda nao estiver no PATH atual
             for /d %%P in ("%LOCALAPPDATA%\Microsoft\WinGet\Packages\Google.PlatformTools*") do (
                 if exist "%%P\platform-tools\adb.exe" set "PATH=%%P\platform-tools;!PATH!"
                 if exist "%%P\adb.exe" set "PATH=%%P;!PATH!"
             )
         ) else (
-            echo [AVISO] O gerenciador winget nao foi encontrado para instalar o ADB automaticamente.
+            echo [AVISO] O gerenciador winget nao foi encontrado para instalar o ADB.
+            echo         Baixe manualmente em https://developer.android.com/tools/releases/platform-tools
+            echo         e adicione a pasta extraida ao PATH.
         )
     )
 )
