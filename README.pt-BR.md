@@ -7,6 +7,22 @@
 >
 > ✅ **Compatível com MIUI 13/14, HyperOS 1.0, 2.0, 3.0 e 4.0 (Android 17)**
 
+---
+
+## 📱 Sobre a Compatibilidade de Versões
+
+O CleanHyperOS suporta **todas as versões abaixo**. A versão do seu aparelho é detectada automaticamente ao conectar o celular:
+
+| Versão | Android | Status |
+|--------|---------|--------|
+| **MIUI 13 / 14** | 12 / 13 | ✅ Suporte total |
+| **HyperOS 1.0** | 13 | ✅ Suporte total |
+| **HyperOS 2.0** | 14 | ✅ Suporte total |
+| **HyperOS 3.0** | 15 | ✅ Suporte total |
+| **HyperOS 4.0** | 17 | ✅ Suporte inicial (alguns comandos podem ser rejeitados pelo Android 17 — use o Modo Dry Run `--dry-run` para simular antes de aplicar) |
+
+Se a versão do seu aparelho não estiver na lista acima, o script exibe um aviso mas **continua funcionando** com a mesma arquitetura ADB.
+
 [![Download ZIP](https://img.shields.io/badge/Download-Baixar%20Vers%C3%A3o%20Pronta%20(ZIP)-success?style=for-the-badge&logo=windows)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/archive/refs/heads/main.zip)
 [![Releases](https://img.shields.io/github/v/release/rodrigosalesf/CleanHyperOSDebloater?style=for-the-badge&logo=github&label=release)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/releases)
 
