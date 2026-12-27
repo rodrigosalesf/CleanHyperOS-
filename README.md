@@ -4,6 +4,46 @@
 
 > **One-click optimizer, debloater and privacy suite for Xiaomi, Redmi and POCO phones (HyperOS & MIUI).**
 > Make your phone faster, free of system ads, rid of useless factory apps (bloatware) and with much longer battery life — **no root required!**
+>
+> ✅ **Compatible with MIUI 13/14, HyperOS 1.0, 2.0, 3.0 and 4.0 (Android 17)**
+
+---
+
+## 🤖 Want an AI to run it for you? (No hassle)
+
+Don't want to install anything or type commands? You can ask an AI to do it all for you. Just copy the prompt below and paste it into your preferred AI (**Claude**, **ChatGPT / Codex**, **OpenCode** or any other):
+
+```
+📱 I want to optimize my Xiaomi / Redmi / POCO phone with CleanHyperOS.
+The project is at: https://github.com/rodrigosalesf/CleanHyperOSDebloater
+
+Please do the following step by step for me:
+1. Download the project (ZIP or git clone).
+2. Extract/enter the folder.
+3. Check if Python 3 and ADB are installed (if not, install them).
+4. Connect my Android phone via USB with USB Debugging enabled.
+5. Run: python3 run_clean_hyperos.py --dry-run   (to simulate first)
+6. If everything is OK, run: python3 run_clean_hyperos.py --auto
+7. Show me the final result and let me know if anything fails.
+```
+
+The AI will read the repository code and execute each step for you, without you needing to touch the terminal.
+
+---
+
+## 📱 Version Compatibility
+
+CleanHyperOS supports **all versions below**. Your device version is detected automatically when you connect the phone:
+
+| Version | Android | Status |
+|---------|---------|--------|
+| **MIUI 13 / 14** | 12 / 13 | ✅ Full support |
+| **HyperOS 1.0** | 13 | ✅ Full support |
+| **HyperOS 2.0** | 14 | ✅ Full support |
+| **HyperOS 3.0** | 15 | ✅ Full support |
+| **HyperOS 4.0** | 17 | ✅ Initial support (some commands may be rejected by Android 17 — use Dry Run `--dry-run` to simulate before applying) |
+
+If your device version is not on the list above, the script shows a warning but **continues working** with the same ADB architecture.
 
 [![Download ZIP](https://img.shields.io/badge/Download-Get%20the%20Ready%20Made%20Version%20(ZIP)-success?style=for-the-badge&logo=windows)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/archive/refs/heads/main.zip)
 [![Releases](https://img.shields.io/github/v/release/rodrigosalesf/CleanHyperOSDebloater?style=for-the-badge&logo=github&label=release)](https://github.com/rodrigosalesf/CleanHyperOSDebloater/releases)
